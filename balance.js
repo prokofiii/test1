@@ -1,6 +1,6 @@
 /* 밸런스와 추가 콘텐츠: game.js 뒤에 불러와 규칙을 덧입힌다 */
 // T: [hp, 속도, 반경, 초당 피해, 경험치]
-for(const i of [0,1,3,4]){T[i][0]*=1.05;T[i][1]*=1.08;T[i][3]*=1.35}
+for(const i of [0,1,3,4]){T[i][0]*=1.15;T[i][1]*=1.08;T[i][3]*=1.35}
 T[2][0]=11000;T[2][3]=45;
 T.push([1400,40,46,28,40]); // 5: 중간보스(거대 골렘)
 MOB.push(MOB[3]);MS.push(8);MCOL.push('#ffd447');
@@ -8,9 +8,9 @@ const HEART=spr(['.kk.kk.','krwkrrk','krrrrrk','.krrrk.','..krk..','...k...']);
 GEM[2]=spr(['.kkk.','kwppk','kpppk','.kpk.','..k..']); // 큰 경험치 보석은 보라색
 
 // 레벨업: %는 처음 기본값 기준으로 합산, ✦선택지(9,10)만 복리
-UP[0]='공격력 +50%';UP[1]='공격 속도 +30%';UP[2]='이동 속도 +12%';UP[5]='보석 흡수 범위 +60%';
-UP[9]='✦대박 공격력 ×1.3';UP[10]='✦대박 공속 ×1.25';
-const BASE={dmg:12,rate:.55,spd:185,mag:100};
+UP[0]='공격력 +25%';UP[1]='공격 속도 +15%';UP[2]='이동 속도 +8%';UP[5]='보석 흡수 범위 +35%';
+UP[9]='✦대박 공격력 ×1.12';UP[10]='✦대박 공속 ×1.08';
+const BASE={dmg:10,rate:.6,spd:175,mag:100};
 function init(p){
  if(p.ud!=null)return;
  Object.assign(p,BASE,{ud:0,ur:0,us:0,um:0,md:1,mr:1});p.w[3]=0;p.w[4]=0;
@@ -21,15 +21,15 @@ choose=(i,c)=>{
  if(u==0)p.ud++;if(u==1)p.ur++;if(u==2)p.us++;if(u==5)p.um++;
  if(u==3)p.n++;if(u==4){p.mx+=30;p.hp=Math.min(p.mx,p.hp+60)}
  if(u>5)p.w[u-6]++;
- if(u==9)p.md*=1.3;if(u==10)p.mr*=1.25;
- p.dmg=BASE.dmg*(1+.5*p.ud)*p.md;p.rate=BASE.rate/((1+.3*p.ur)*p.mr);
- p.spd=BASE.spd*(1+.12*p.us);p.mag=BASE.mag*(1+.6*p.um);
+ if(u==9)p.md*=1.12;if(u==10)p.mr*=1.08;
+ p.dmg=BASE.dmg*(1+.25*p.ud)*p.md;p.rate=BASE.rate/((1+.15*p.ur)*p.mr);
+ p.spd=BASE.spd*(1+.08*p.us);p.mag=BASE.mag*(1+.35*p.um);
  G.pick[i]=null;if(!G.pick[0]&&!G.pick[1])G.pick=null;
 };
 const _three=three;
 three=p=>{
  const a=_three(p);
- if(Math.random()<.15)a[a.findIndex(u=>u<6)]=Math.random()<.5?9:10;
+ if(Math.random()<.08)a[a.findIndex(u=>u<6)]=Math.random()<.5?9:10;
  return a;
 };
 
@@ -37,7 +37,6 @@ const _start=start,_enemy=enemy,_hit=hit,_step=step,_snapshot=snapshot,_apply=ap
 start=()=>{_start();T[2][3]=45;Object.assign(G,{h:[],mid:0,mm:1,bn:0,et:0,ex:0,hcd:0})};
 enemy=(type,from)=>{
  _enemy(type,from);const e=G.e[G.e.length-1];
- if(type!==2&&type!==5)e.hp*=(1+G.t/230)/(1+G.t/150); // 후반 몹 체력 완화
  if(type===5)G.mm=e.hp;
  if(type===2&&G.endless){ // 무한모드 보스는 체력과 공격력이 가파르게 오른다
   const n=++G.bn;e.hp*=1+.9*n+.25*n*n;G.bm=e.hp;T[2][3]=45+15*n;
