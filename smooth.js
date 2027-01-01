@@ -39,6 +39,8 @@ apply=s=>{
  prev6=cur;cur={t,at:now,s};
 };
 glide=d=>{
+ // 이전 단계의 부드럽게 하기가 예측 중인 몹을 건드리지 않게 비운다
+ if(!host&&cur&&!G.paused)G.e=[];
  _glide6(d);
  if(host||!cur)return;
  if(G.paused){G.t=clock;return}
