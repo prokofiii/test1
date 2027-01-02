@@ -133,7 +133,7 @@ function ground(){
   }
  }
 }
-function top(){
+function topFx(){
  for(const f of list){
   const t=age_(f);
   if(f.type===4){
@@ -159,7 +159,7 @@ function top(){
 }
 const wall2=x.strokeRect;
 x.strokeRect=(...a)=>{wall2(...a);ground()};
-pic=(img,...a)=>{if(!topDone&&HEROES.some(h=>h.includes(img))){topDone=1;top()}xPic(img,...a)};
+pic=(img,...a)=>{if(!topDone&&HEROES.some(h=>h.includes(img))){topDone=1;topFx()}xPic(img,...a)};
 draw=(now,d)=>{
  list=G.f;topDone=0;
  for(const f of list)if(!born.has(f.id)){born.set(f.id,performance.now());if(f.type===4)sfx(900,.12,'sawtooth');if(f.type===5)sfx(160,.3,'square');if(f.type===8){sfx(70,.4,'sawtooth');shake=Math.max(shake,10)}}
